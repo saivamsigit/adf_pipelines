@@ -1,0 +1,19 @@
+{
+	"name": "ds_ws_delete_files",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "ls_sa_selflearning_adls",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "Binary",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobFSLocation",
+				"folderPath": "bronze",
+				"fileSystem": "saselflearningadlscontainer"
+			}
+		}
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

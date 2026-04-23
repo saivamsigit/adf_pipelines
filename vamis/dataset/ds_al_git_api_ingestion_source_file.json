@@ -1,0 +1,19 @@
+{
+	"name": "ds_al_git_api_ingestion_source_file",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "ls_al_git_api_ingestion_source_file",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Datasets-AL-ADF-PROJECT"
+		},
+		"annotations": [],
+		"type": "RestResource",
+		"typeProperties": {
+			"relativeUrl": "anshlambagit/AnshLambaYoutube/refs/heads/main/ADF_Project/DimAirport.json"
+		},
+		"schema": []
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

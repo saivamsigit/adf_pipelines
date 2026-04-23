@@ -1,0 +1,21 @@
+{
+	"name": "ds_al_adf_project_sink_adls_bronze_json",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "ls_adls_al_deproject",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "Json",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobFSLocation",
+				"fileName": "DimAirport.json",
+				"folderPath": "bronze",
+				"fileSystem": "saadlscontainerdeprojectsanshlamba"
+			}
+		},
+		"schema": {}
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

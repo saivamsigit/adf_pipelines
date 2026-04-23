@@ -1,0 +1,33 @@
+{
+	"name": "ds_json_parsing_transformation",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "ls_sa_selflearning_blob",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "Json",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobStorageLocation",
+				"fileName": "parsing_data.json",
+				"container": "saselflearningblobcontainer"
+			}
+		},
+		"schema": {
+			"type": "object",
+			"properties": {
+				"id": {
+					"type": "integer"
+				},
+				"name": {
+					"type": "string"
+				},
+				"info": {
+					"type": "string"
+				}
+			}
+		}
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

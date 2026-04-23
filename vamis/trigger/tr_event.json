@@ -1,0 +1,37 @@
+{
+	"name": "tr_event",
+	"properties": {
+		"annotations": [],
+		"runtimeState": "Stopped",
+		"pipelines": [
+			{
+				"pipelineReference": {
+					"referenceName": "pl_event_trigger",
+					"type": "PipelineReference"
+				},
+				"parameters": {
+					"filename": "@triggerBody().fileName"
+				}
+			},
+			{
+				"pipelineReference": {
+					"referenceName": "pl_execute_pipeline_activity",
+					"type": "PipelineReference"
+				},
+				"parameters": {
+					"filename": "@triggerbody().filename"
+				}
+			}
+		],
+		"type": "BlobEventsTrigger",
+		"typeProperties": {
+			"blobPathBeginsWith": "/saselflearningblobcontainer/blobs/",
+			"blobPathEndsWith": ".csv",
+			"ignoreEmptyBlobs": true,
+			"scope": "/subscriptions/d4ffbc70-426a-474c-a045-8c7c7b4fa3a5/resourceGroups/rs_self_learning/providers/Microsoft.Storage/storageAccounts/saselflearningblob",
+			"events": [
+				"Microsoft.Storage.BlobCreated"
+			]
+		}
+	}
+}

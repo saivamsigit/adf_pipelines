@@ -1,0 +1,42 @@
+{
+	"name": "pl_cdc_scd_type_df",
+	"properties": {
+		"activities": [
+			{
+				"name": "Data flow1",
+				"type": "ExecuteDataFlow",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"dataflow": {
+						"referenceName": "df_cdc_scdtype1",
+						"type": "DataFlowReference"
+					},
+					"compute": {
+						"coreCount": 8,
+						"computeType": "General"
+					},
+					"traceLevel": "Fine",
+					"continuationSettings": {
+						"customizedCheckpointKey": "3e23b58a-79b0-411d-9562-deffbfc4eccc"
+					}
+				}
+			}
+		],
+		"folder": {
+			"name": "Pipelines-Self-Learning"
+		},
+		"annotations": [
+			"dft"
+		],
+		"lastPublishTime": "2026-04-06T13:04:23Z"
+	},
+	"type": "Microsoft.DataFactory/factories/pipelines"
+}

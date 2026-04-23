@@ -1,0 +1,17 @@
+{
+	"name": "ds_badrows_emp_sink",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "ls_azure_sql_db",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "emp_bad_data"
+		}
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

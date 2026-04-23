@@ -1,0 +1,15 @@
+{
+	"name": "string_functions",
+	"properties": {
+		"type": "UDFLibrary",
+		"typeProperties": {
+			"sources": [],
+			"sinks": [],
+			"transformations": [],
+			"scriptLines": [
+				"upper_string_function(string) as string = upper(i1),",
+				"genderintegerfunction(string) as integer = iif(i1=='Male',1,iif(i1=='Female',0,-1))"
+			]
+		}
+	}
+}

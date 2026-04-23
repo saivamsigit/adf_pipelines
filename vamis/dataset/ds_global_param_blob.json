@@ -1,0 +1,41 @@
+{
+	"name": "ds_global_param_blob",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "ls_sa_selflearning_blob",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "Json",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobStorageLocation",
+				"container": "saselflearningblobcontainer"
+			}
+		},
+		"schema": {
+			"type": "object",
+			"properties": {
+				"id": {
+					"type": "array",
+					"items": {
+						"type": "integer"
+					}
+				},
+				"name": {
+					"type": "array",
+					"items": {
+						"type": "string"
+					}
+				},
+				"value": {
+					"type": "array",
+					"items": {
+						"type": "integer"
+					}
+				}
+			}
+		}
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

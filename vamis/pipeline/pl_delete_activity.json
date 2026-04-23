@@ -1,0 +1,53 @@
+{
+	"name": "pl_delete_activity",
+	"properties": {
+		"activities": [
+			{
+				"name": "Delete1",
+				"type": "Delete",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [
+					{
+						"name": "delete all json files in a folder",
+						"value": "recursively implies deltes json from sub folder as well"
+					}
+				],
+				"typeProperties": {
+					"dataset": {
+						"referenceName": "ds_source_delete_activity",
+						"type": "DatasetReference"
+					},
+					"logStorageSettings": {
+						"linkedServiceName": {
+							"referenceName": "ls_sa_selflearning_adls",
+							"type": "LinkedServiceReference"
+						},
+						"path": "saselflearningadlscontainer/deleted_json_files_list"
+					},
+					"enableLogging": true,
+					"storeSettings": {
+						"type": "AzureBlobFSReadSettings",
+						"recursive": true,
+						"wildcardFileName": "*.json",
+						"enablePartitionDiscovery": false
+					}
+				}
+			}
+		],
+		"folder": {
+			"name": "Pipelines-Self-Learning"
+		},
+		"annotations": [
+			"activity"
+		],
+		"lastPublishTime": "2026-04-06T13:04:23Z"
+	},
+	"type": "Microsoft.DataFactory/factories/pipelines"
+}

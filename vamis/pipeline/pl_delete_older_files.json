@@ -1,0 +1,48 @@
+{
+	"name": "pl_delete_older_files",
+	"properties": {
+		"activities": [
+			{
+				"name": "Delete1",
+				"type": "Delete",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"dataset": {
+						"referenceName": "ds_ws_delete_files",
+						"type": "DatasetReference"
+					},
+					"logStorageSettings": {
+						"linkedServiceName": {
+							"referenceName": "ls_sa_selflearning_adls",
+							"type": "LinkedServiceReference"
+						},
+						"path": "saadlsadfrealtimescenarios/scenario3"
+					},
+					"enableLogging": true,
+					"storeSettings": {
+						"type": "AzureBlobFSReadSettings",
+						"recursive": true,
+						"modifiedDatetimeStart": "2026-03-26T00:00:00Z",
+						"modifiedDatetimeEnd": "2026-03-27T00:00:00Z",
+						"wildcardFileName": "*csv",
+						"enablePartitionDiscovery": false
+					}
+				}
+			}
+		],
+		"folder": {
+			"name": "Pipelines-WS-ADF-RealTime-Scenarios"
+		},
+		"annotations": [],
+		"lastPublishTime": "2026-04-14T17:30:58Z"
+	},
+	"type": "Microsoft.DataFactory/factories/pipelines"
+}

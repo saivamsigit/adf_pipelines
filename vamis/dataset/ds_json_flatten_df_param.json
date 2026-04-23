@@ -1,0 +1,62 @@
+{
+	"name": "ds_json_flatten_df_param",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "ls_sa_selflearning_adls",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"dsfn": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "Json",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobFSLocation",
+				"fileName": {
+					"value": "@dataset().dsfn",
+					"type": "Expression"
+				},
+				"folderPath": "dfparaminput",
+				"fileSystem": "saselflearningadlscontainer"
+			}
+		},
+		"schema": {
+			"type": "object",
+			"properties": {
+				"id": {
+					"type": "integer"
+				},
+				"name": {
+					"type": "string"
+				},
+				"department": {
+					"type": "string"
+				},
+				"skills": {
+					"type": "array",
+					"items": {
+						"type": "string"
+					}
+				},
+				"projects": {
+					"type": "array",
+					"items": {
+						"type": "object",
+						"properties": {
+							"project_id": {
+								"type": "string"
+							},
+							"duration": {
+								"type": "integer"
+							}
+						}
+					}
+				}
+			}
+		}
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

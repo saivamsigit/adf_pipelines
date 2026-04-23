@@ -1,0 +1,24 @@
+{
+	"name": "dfselflearning",
+	"properties": {
+		"globalParameters": {
+			"globalparamfolder": {
+				"type": "string",
+				"value": "employee"
+			}
+		},
+		"globalConfigurations": {
+			"PipelineBillingEnabled": "true"
+		},
+		"trustModeClaimForMi": {
+			"value": "Enabled",
+			"editable": true
+		}
+	},
+	"location": "eastus",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "d2a837b5-3efe-4305-b102-ec73905ce136",
+		"tenantId": "7c768db0-a2b6-4210-8d08-6dbe31901518"
+	}
+}

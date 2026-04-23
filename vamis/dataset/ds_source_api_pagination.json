@@ -1,0 +1,13 @@
+{
+	"name": "ds_source_api_pagination",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "ls_api_pagination",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "RestResource",
+		"schema": []
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

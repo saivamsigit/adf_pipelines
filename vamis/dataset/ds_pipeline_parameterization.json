@@ -1,0 +1,61 @@
+{
+	"name": "ds_pipeline_parameterization",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "ls_pipeline_level_parameterization",
+			"type": "LinkedServiceReference",
+			"parameters": {
+				"dbname": {
+					"value": "@dataset().db",
+					"type": "Expression"
+				},
+				"servername": {
+					"value": "@dataset().server",
+					"type": "Expression"
+				},
+				"username": {
+					"value": "@dataset().user",
+					"type": "Expression"
+				},
+				"password": {
+					"value": "@dataset().pass",
+					"type": "Expression"
+				}
+			}
+		},
+		"parameters": {
+			"schemaname": {
+				"type": "string"
+			},
+			"tablename": {
+				"type": "string"
+			},
+			"db": {
+				"type": "string"
+			},
+			"server": {
+				"type": "string"
+			},
+			"user": {
+				"type": "string"
+			},
+			"pass": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [],
+		"typeProperties": {
+			"schema": {
+				"value": "@dataset().schemaname",
+				"type": "Expression"
+			},
+			"table": {
+				"value": "@dataset().tablename",
+				"type": "Expression"
+			}
+		}
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

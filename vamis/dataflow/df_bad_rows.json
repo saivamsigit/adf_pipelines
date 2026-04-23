@@ -1,0 +1,78 @@
+{
+	"name": "df_bad_rows",
+	"properties": {
+		"folder": {
+			"name": "DF_adfrealtimescenarios"
+		},
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "ds_good_bad_source_adls_1",
+						"type": "DatasetReference"
+					},
+					"name": "source1"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "ds_badrows_emp_sink",
+						"type": "DatasetReference"
+					},
+					"name": "sink1"
+				}
+			],
+			"transformations": [
+				{
+					"name": "assert1"
+				},
+				{
+					"name": "filter1"
+				},
+				{
+					"name": "derivedColumn1"
+				},
+				{
+					"name": "derivedColumn2"
+				}
+			],
+			"scriptLines": [
+				"parameters{",
+				"     filename as string",
+				"}",
+				"source(output(",
+				"          empid as short,",
+				"          empname as string,",
+				"          doj as string",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false) ~> source1",
+				"derivedColumn1 assert(expectUnique(empid, false, 'assert_unique'),",
+				"     expectTrue(!isNull(doj), false, 'assert_datetypes')) ~> assert1",
+				"assert1 filter(isError()) ~> filter1",
+				"source1 derive(doj = coalesce(\r",
+				"    toDate(doj, 'yyyy-MM-dd'),\r",
+				"    toDate(doj, 'MM/dd/yyyy'),\r",
+				"    toDate(doj, 'dd-MM-yyyy'),\r",
+				"    toDate(doj, 'yyyy/MM/dd'),\r",
+				"    toDate(doj, 'yyyyMMdd'),\r",
+				"    toDate(doj, 'MMM dd yyyy')\r",
+				")) ~> derivedColumn1",
+				"filter1 derive(filename = $filename) ~> derivedColumn2",
+				"derivedColumn2 sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     deletable:false,",
+				"     insertable:true,",
+				"     updateable:false,",
+				"     upsertable:false,",
+				"     format: 'table',",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     errorHandlingOption: 'stopOnFirstError') ~> sink1"
+			]
+		}
+	}
+}

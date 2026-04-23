@@ -1,0 +1,112 @@
+{
+	"name": "df_assert_transformation",
+	"properties": {
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "ds_assert_source",
+						"type": "DatasetReference"
+					},
+					"name": "source1"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "ds_sink_transformations_output",
+						"type": "DatasetReference"
+					},
+					"name": "sink1"
+				},
+				{
+					"dataset": {
+						"referenceName": "ds_sink_transformations_output",
+						"type": "DatasetReference"
+					},
+					"name": "sink2"
+				}
+			],
+			"transformations": [
+				{
+					"name": "assert1"
+				},
+				{
+					"name": "derivedColumn1"
+				},
+				{
+					"name": "derivedColumn2"
+				},
+				{
+					"name": "filter1"
+				},
+				{
+					"name": "filter2"
+				}
+			],
+			"scriptLines": [
+				"source(output(",
+				"          empid as integer,",
+				"          empname as string,",
+				"          doj as string",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false) ~> source1",
+				"derivedColumn1 assert(expectUnique(empid, false, 'assertunique'),",
+				"     expectTrue(!isNull(doj), false, 'assertnulls')) ~> assert1",
+				"source1 derive(doj = coalesce(\r",
+				"    toDate(doj, 'yyyy-MM-dd'),\r",
+				"    toDate(doj, 'MM/dd/yyyy'),\r",
+				"    toDate(doj, 'dd-MM-yyyy'),\r",
+				"    toDate(doj, 'yyyy/MM/dd'),\r",
+				"    toDate(doj, 'yyyyMMdd'),\r",
+				"    toDate(doj, 'MMM dd yyyy')\r",
+				")) ~> derivedColumn1",
+				"assert1 derive(iserror = isError(),",
+				"          dojerror = hasError('assertnulls')) ~> derivedColumn2",
+				"derivedColumn2 filter(iserror==true()) ~> filter1",
+				"derivedColumn2 filter(iserror==false()) ~> filter2",
+				"filter2 sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     input(",
+				"          id as string,",
+				"          name as string,",
+				"          value as string",
+				"     ),",
+				"     partitionFileNames:['good_rows_assert.csv'],",
+				"     umask: 0022,",
+				"     preCommands: [],",
+				"     postCommands: [],",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     mapColumn(",
+				"          id = empid,",
+				"          name = empname,",
+				"          value = doj",
+				"     ),",
+				"     partitionBy('hash', 1)) ~> sink1",
+				"filter1 sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     input(",
+				"          id as string,",
+				"          name as string,",
+				"          value as string",
+				"     ),",
+				"     partitionFileNames:['badrows_assert.csv'],",
+				"     umask: 0022,",
+				"     preCommands: [],",
+				"     postCommands: [],",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     mapColumn(",
+				"          id = empid,",
+				"          name = empname,",
+				"          value = doj",
+				"     ),",
+				"     partitionBy('hash', 1)) ~> sink2"
+			]
+		}
+	}
+}

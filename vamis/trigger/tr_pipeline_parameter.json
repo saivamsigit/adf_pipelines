@@ -1,0 +1,32 @@
+{
+	"name": "tr_pipeline_parameter",
+	"properties": {
+		"annotations": [],
+		"runtimeState": "Stopped",
+		"pipelines": [
+			{
+				"pipelineReference": {
+					"referenceName": "pl_pilpeline_level_parameterisation",
+					"type": "PipelineReference"
+				},
+				"parameters": {
+					"pl_dbname": "dbselflearning",
+					"pl_servername": "snselflearningsqldb.database.windows.net",
+					"pl_username": "salselflearningusername",
+					"pl_password": "saivamsi@123",
+					"pl_schemaname": "saleslt",
+					"pl_tablename": "customer"
+				}
+			}
+		],
+		"type": "ScheduleTrigger",
+		"typeProperties": {
+			"recurrence": {
+				"frequency": "Minute",
+				"interval": 1,
+				"startTime": "2026-03-26T06:07:00",
+				"timeZone": "India Standard Time"
+			}
+		}
+	}
+}

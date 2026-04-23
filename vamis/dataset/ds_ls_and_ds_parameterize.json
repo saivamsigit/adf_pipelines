@@ -1,0 +1,36 @@
+{
+	"name": "ds_ls_and_ds_parameterize",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "ls_sql_db_parameterise",
+			"type": "LinkedServiceReference",
+			"parameters": {
+				"username": "salselflearningusername",
+				"password": "saivamsi@123",
+				"dbname": "dbselflearning"
+			}
+		},
+		"parameters": {
+			"schemaname": {
+				"type": "string"
+			},
+			"tablename": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [],
+		"typeProperties": {
+			"schema": {
+				"value": "@dataset().schemaname",
+				"type": "Expression"
+			},
+			"table": {
+				"value": "@dataset().tablename",
+				"type": "Expression"
+			}
+		}
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

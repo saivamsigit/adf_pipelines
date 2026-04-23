@@ -1,0 +1,10 @@
+{
+	"name": "AzureDataLakeStorage866mpe",
+	"properties": {
+		"privateLinkResourceId": "/subscriptions/d4ffbc70-426a-474c-a045-8c7c7b4fa3a5/resourceGroups/rs_self_learning/providers/Microsoft.Storage/storageAccounts/saselflearningadls",
+		"groupId": "dfs",
+		"fqdns": [
+			"saselflearningadls.dfs.core.windows.net"
+		]
+	}
+}
